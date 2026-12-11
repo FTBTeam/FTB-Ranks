@@ -1,6 +1,5 @@
 plugins {
-	id "com.github.johnrengelman.shadow" version "7.1.0"
-	id "com.matthewprenger.cursegradle" version "1.4.0"
+	id "com.gradleup.shadow" version "9.5.0"
 }
 
 architectury {
@@ -16,12 +15,6 @@ configurations {
 	developmentNeoForge.extendsFrom common
 }
 
-//loom {
-//	forge {
-//		mixinConfigs = ["ftbranks-common.mixins.json"]
-//	}
-//}
-
 repositories {
 	maven {
 		url "https://maven.neoforged.net/releases/"
@@ -33,6 +26,7 @@ dependencies {
 
 	modApi "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
 	modApi("dev.ftb.mods:ftb-library-neoforge:${rootProject.ftb_library_version}") { transitive false }
+	modApi("dev.ftb.mods:ftb-teams-neoforge:${rootProject.ftb_teams_version}") { transitive false }
 
 	common(project(path: ":common", configuration: "namedElements")) { transitive false }
 	shadowCommon(project(path: ":common", configuration: "transformProductionNeoForge")) { transitive false }

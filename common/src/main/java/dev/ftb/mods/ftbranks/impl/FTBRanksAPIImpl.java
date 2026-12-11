@@ -1,5 +1,6 @@
 package dev.ftb.mods.ftbranks.impl;
 
+import dev.architectury.platform.Platform;
 import dev.ftb.mods.ftbranks.api.FTBRanksAPI;
 import dev.ftb.mods.ftbranks.api.PermissionValue;
 import dev.ftb.mods.ftbranks.api.RankManager;
@@ -62,21 +63,25 @@ public class FTBRanksAPIImpl extends FTBRanksAPI {
 	}
 
 	public static void registerConditions(RegisterConditionsEvent event) {
-		event.register("always_active", (rank, json) -> AlwaysActiveCondition.INSTANCE);
+		event.registerSimple("always_active", () -> AlwaysActiveCondition.INSTANCE);
+		event.registerSimple("creative_mode", CreativeModeCondition::new);
+		event.registerSimple("fake_player", FakePlayerCondition::new);
+		event.registerSimple("op", OPCondition::new);
+		event.registerSimple("spawn", SpawnCondition::new);
+
+		event.register("dimension", DimensionCondition::new);
+		event.register("playtime", PlaytimeCondition::new);
 		event.register("rank_added", RankAddedCondition::new);
 		event.register("rank_applies", RankAppliesCondition::new);
+		event.register("stat", StatCondition::new);
+		event.register("gamestage", GameStageCondition::new);
+		if (Platform.isModLoaded("ftbteams")) {
+			event.register("teamstage", TeamStageCondition::new);
+		}
 
+		event.register("and", AndCondition::new);
 		event.register("not", NotCondition::new);
 		event.register("or", OrCondition::new);
-		event.register("and", AndCondition::new);
 		event.register("xor", XorCondition::new);
-
-		event.register("op", (rank, tag) -> new OPCondition());
-		event.register("spawn", (rank, tag) -> new SpawnCondition());
-		event.register("dimension", (rank, tag) -> new DimensionCondition(tag));
-		event.register("playtime", (rank, tag) -> new PlaytimeCondition(tag));
-		event.register("stat", (rank, tag) -> new StatCondition(tag));
-		event.register("fake_player", (rank, tag) -> new FakePlayerCondition());
-		event.register("creative_mode", (rank, tag) -> new CreativeModeCondition());
 	}
 }

@@ -1,7 +1,7 @@
 plugins {
-	id "architectury-plugin" version "3.4-SNAPSHOT"
-	id "dev.architectury.loom" version "1.7-SNAPSHOT" apply false
-	id "me.modmuss50.mod-publish-plugin" version "2.1.1"
+	id "architectury-plugin" version "3.5-SNAPSHOT"
+	id "dev.architectury.loom" version "1.17-SNAPSHOT" apply false
+	id "me.modmuss50.mod-publish-plugin" version "2.2.1"
 }
 
 apply from: 'https://raw.githubusercontent.com/FTBTeam/mods-meta/main/gradle/changelog.gradle'
@@ -31,15 +31,16 @@ allprojects {
 
 	version = project.mod_version
 	group = project.maven_group
-	archivesBaseName = project.archives_base_name
+    base {
+        archivesName = project.archives_base_name
+    }
 
 	// needs to be done AFTER version is set
 	apply from: "https://raw.githubusercontent.com/FTBTeam/mods-meta/main/gradle/publishing.gradle"
 
-	sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = 21
-
 	compileJava {
 		options.encoding = "UTF-8"
+		options.release = 21
 	}
 
 	repositories {
@@ -78,16 +79,6 @@ allprojects {
 					credentials {
 						username = ftbPublishing.ftbUser
 						password = ftbPublishing.ftbToken
-					}
-				}
-			}
-
-			if (ftbPublishing.sapsToken) {
-				maven {
-					url ftbPublishing.sapsURL
-					credentials {
-						username = ftbPublishing.sapsUser
-						password = ftbPublishing.sapsToken
 					}
 				}
 			}
@@ -130,6 +121,7 @@ publishMods {
 		requires('architectury-api')
 		requires('fabric-api')
 		requires('ftb-library-fabric')
+		optional('ftb-teams-fabric')
 	}
 
 	curseforge("curseforgeNeoForge") {
@@ -137,6 +129,7 @@ publishMods {
 		projectId = curseforge_id_forge
 		requires('architectury-api')
 		requires('ftb-library-forge')
+		optional('ftb-teams-forge')
 	}
 
 //	curseforge("curseforgeForge") {
