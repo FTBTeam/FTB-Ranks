@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2101.1.6]
+
+### Added
+* Added two new rank condition types:
+  * `gamestage`: matches if the player has the game stage specified by the `stage` parameter (FTB Library has a default game stages implementation, and KubeJS also provides one)
+  * `teamstage`: if FTB Teams is present, matches if the player has the FTB Teams team stage specified by the `stage` parameter
+
 ## [2101.1.5]
 
 ### Changed
